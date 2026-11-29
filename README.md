@@ -14,7 +14,7 @@ Toda la lógica está en `app/src/main/java/co/edu/unal/reto12auth/MainActivity.
 ## Configuración
 
 1. Crear un proyecto en [Firebase](https://console.firebase.google.com) y registrar una app Android con el paquete `co.edu.unal.reto12auth`.
-2. Descargar `google-services.json` y ponerlo en `app/`.
+2. Registrar el **SHA-1** y el **SHA-256** del certificado de firma (`./gradlew signingReport`). Sin ellos Firebase responde *"There was an error while trying to get your package certificate hash"*. Luego descargar `google-services.json` y ponerlo en `app/`.
 3. En **Authentication → Sign-in method**, activar **GitHub** y copiar la *callback URL* (`https://<proyecto>.firebaseapp.com/__/auth/handler`).
 4. En GitHub, en **Settings → Developer settings → OAuth Apps**, crear una OAuth App con esa callback URL y pegar en Firebase el *Client ID* y el *Client Secret*.
 
