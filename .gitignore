@@ -16,3 +16,7 @@ local.properties
 
 # Configuración de Firebase (no se sube al repo)
 app/google-services.json
+
+# Manual generado para Firebase Hosting
+web/
+.firebase/

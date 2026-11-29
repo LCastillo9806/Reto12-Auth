@@ -2,7 +2,7 @@
 
 App Android (Kotlin + Jetpack Compose) que delega la autenticación en **GitHub** por medio de **Firebase Authentication**.
 
-📖 **[Manual de uso y desarrollo con pantallazos](MANUAL.md)**
+📖 **[Manual de uso y desarrollo con pantallazos](MANUAL.md)** · también publicado en **https://reto12-auth-lcastillo.web.app** (Firebase Hosting)
 
 ## Cómo funciona
 
