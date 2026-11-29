@@ -2,6 +2,8 @@
 
 App Android (Kotlin + Jetpack Compose) que delega la autenticación en **GitHub** por medio de **Firebase Authentication**.
 
+📖 **[Manual de uso y desarrollo con pantallazos](MANUAL.md)**
+
 ## Cómo funciona
 
 - La app **no pide ni almacena contraseñas**.
