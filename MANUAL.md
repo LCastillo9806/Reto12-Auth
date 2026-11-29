@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.png" width="120" alt="Logo de la app" style="border:0"></p>
+
 # Manual – Reto 12: Delegando la Autenticación
 
 **App:** Login con GitHub · **Autor:** Luis Alberto Castillo Sanabria · **Plataforma:** Android (Kotlin + Jetpack Compose) · **Proveedor:** GitHub mediante Firebase Authentication
@@ -13,11 +15,13 @@ Todos los pantallazos se tomaron en un **teléfono Samsung físico** con Android
 
 ## Parte 1 – Manual de uso
 
-### 1.1 Pantalla inicial
+### 1.1 Abrir la app y pantalla inicial
 
-Al abrir la app aparece la pantalla de inicio. Allí se explica que **la app no guarda contraseñas** y que el usuario será redirigido a GitHub, que es quien pide y verifica las credenciales.
+La app se abre desde su ícono: un **escudo con cerradura** y una insignia de verificación. Al abrirla, Android muestra el logo en la pantalla de carga y luego aparece la pantalla de inicio. Allí, debajo del logo, se explica que **la app no guarda contraseñas** y que el usuario será redirigido a GitHub, que es quien pide y verifica las credenciales.
 
-<img src="docs/01_inicio.png" width="270">
+| Pantalla de carga | Pantalla inicial |
+|---|---|
+| <img src="docs/00_splash.png" width="270"> | <img src="docs/01_inicio.png" width="270"> |
 
 ### 1.2 Iniciar sesión: redirección a GitHub
 
@@ -195,16 +199,48 @@ auth.pendingAuthResult?.let { manejarResultado(it) }
 
 **Interfaz.** Es un `Composable` con tres estados: *cargando* (spinner), *sin sesión* (explicación y botón «Ingresar con GitHub») y *con sesión* (tarjeta con los datos y botón «Cerrar sesión»). Los mensajes se muestran en un `AlertDialog`.
 
-### 2.8 Paso 7 – Compilar y probar
+### 2.8 Paso 7 – Logo e ícono de la app
+
+Para que la app se vea más profesional se diseñó un logo propio, dibujado como **vector** (Vector Drawable), así que se ve nítido en cualquier resolución:
+
+- **Escudo con cerradura** en blanco: representa la seguridad y la autenticación.
+- **Insignia amarilla con check**: representa la autenticación exitosa.
+- **Fondo con degradado azul petróleo**, que combina con los colores de la app.
+
+No se usó el logo de GitHub porque es una marca registrada. La app deja claro el proveedor en el texto del botón.
+
+| Archivo | Uso |
+|---|---|
+| `res/drawable/ic_launcher_background.xml` | Fondo del ícono adaptativo (degradado). |
+| `res/drawable/ic_launcher_foreground.xml` | Frente del ícono adaptativo (escudo e insignia), dentro de la zona segura de 66 dp para que ninguna máscara del launcher lo recorte. |
+| `res/drawable/ic_launcher_monochrome.xml` | Versión de un solo color para los **íconos temáticos** de Android 13+. |
+| `res/mipmap-anydpi-v26/ic_launcher*.xml` | Ícono adaptativo (Android 8+), que une fondo, frente y monocromo. |
+| `res/mipmap-anydpi/ic_launcher*.xml` | Ícono para Android 7 (cuadrado redondeado y versión circular). |
+| `res/drawable/logo_app.xml` | Logo que se muestra dentro de la app. |
+
+El logo se muestra en la parte superior de la pantalla con un `Image` de Compose:
+
+```kotlin
+Image(
+    painter = painterResource(R.drawable.logo_app),
+    contentDescription = "Logo de la aplicación",
+    modifier = Modifier.size(96.dp)
+)
+```
+
+Al ser vectores, se eliminaron los íconos `.webp` por densidad (`mipmap-hdpi`, `mipmap-xhdpi`, etc.) que traía la plantilla de Android Studio.
+
+### 2.9 Paso 8 – Compilar y probar
 
 1. Compilar con `./gradlew assembleDebug` e instalar en el teléfono.
 2. Probar el login completo: redirección, credenciales en GitHub, verificación de dispositivo, autorización y mensaje de éxito.
 3. Probar los casos de fallo: sin la huella SHA-1 registrada (error de certificado) y cerrando el navegador sin terminar (cancelación).
 4. Comprobar en Firebase que el usuario quedó registrado solo con el proveedor `github.com` y sin contraseña.
 
-### 2.9 Tecnologías
+### 2.10 Tecnologías
 
 - Kotlin y Jetpack Compose (Material 3)
+- Vector Drawables e íconos adaptativos para el logo
 - Firebase Authentication (BoM 34.4.0) con proveedor OAuth genérico `github.com`
 - GitHub OAuth Apps
 - Android Gradle Plugin 9.3 y plugin `com.google.gms.google-services` 4.5.0
